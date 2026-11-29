@@ -10,9 +10,26 @@ namespace TaskbarBattery
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string ValueName = "TaskbarBattery";
 
+        // The program's own file, not Application.ExecutablePath: when the assembly is hosted by another
+        // process (for example loaded into PowerShell), that returns the host's executable.
+        static string ProgramPath
+        {
+            get { return typeof(Autostart).Assembly.Location; }
+        }
+
         static string Command
         {
-            get { return "\"" + Application.ExecutablePath + "\""; }
+            get { return "\"" + ProgramPath + "\""; }
+        }
+
+        // True only when this process is TaskbarBattery.exe itself, not a host that loaded it.
+        static bool RunningAsProgram
+        {
+            get
+            {
+                string processPath = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName;
+                return string.Equals(processPath, ProgramPath, StringComparison.OrdinalIgnoreCase);
+            }
         }
 
         public static bool IsEnabled
@@ -50,6 +67,8 @@ namespace TaskbarBattery
         {
             try
             {
+                if (!RunningAsProgram)
+                    return;
                 using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RunKey, true))
                 {
                     object value = key == null ? null : key.GetValue(ValueName);

@@ -6,9 +6,9 @@ using System.Reflection;
 [assembly: AssemblyProduct("TaskbarBattery")]
 [assembly: AssemblyDescription("Battery level of wireless devices in the Windows notification area")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Daniele Chiminelli")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
-[assembly: AssemblyInformationalVersion("0.1.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyInformationalVersion("0.2.0")]
 
 namespace TaskbarBattery
 {
@@ -23,7 +23,7 @@ namespace TaskbarBattery
             get { return RepositoryUrl + "/issues"; }
         }
 
-        // The version as people read it, for example "0.1.0".
+        // The version as people read it, for example "0.2.0".
         public static string Version
         {
             get
